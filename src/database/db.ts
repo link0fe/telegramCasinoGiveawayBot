@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import Database from "better-sqlite3";
@@ -18,6 +19,9 @@ const sqlite = new Database(
 );
 
 sqlite.pragma("foreign_keys = ON");
+sqlite.function("voucher_fingerprint", { deterministic: true }, (code: string) =>
+    createHash("sha256").update(code).digest("hex"),
+);
 
 export const db = drizzle(sqlite, {
     schema,

@@ -46,6 +46,7 @@ export class PlayerAccountService {
     async linkPlayer(
         telegramId: string,
         playerId: string,
+        normAffiliateId?: string,
     ) {
 
         /*
@@ -100,6 +101,10 @@ export class PlayerAccountService {
          * Проверяем существование
          * Player ID в casino_players.
          */
+        if (normAffiliateId) {
+            await this.repository.ensureNormPlayer(playerId, normAffiliateId);
+        }
+
         const casinoPlayer =
             await this.repository
                 .findCasinoPlayer(
@@ -107,7 +112,7 @@ export class PlayerAccountService {
                 );
 
 
-        if (!casinoPlayer) {
+        if (!casinoPlayer || (normAffiliateId && casinoPlayer.affiliateId !== normAffiliateId)) {
             return {
                 success:
                     false as const,

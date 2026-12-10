@@ -161,12 +161,18 @@ export class ParticipantService {
          * ТОЛЬКО ПОСЛЕ успешной
          * eligibility проверки.
          */
+        if (linkedPlayer && eligibility.normAffiliateId &&
+            linkedPlayer.affiliateId !== eligibility.normAffiliateId) {
+            return { success: false as const, reason: "WRONG_AFFILIATE" as const };
+        }
+
         if (!linkedPlayer) {
             const linkResult =
                 await this.playerAccountService
                     .linkPlayer(
                         telegramUserId,
                         resolvedPlayerId,
+                        eligibility.normAffiliateId,
                     );
 
 

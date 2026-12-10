@@ -1,3 +1,5 @@
+import { findNormPlayer, normAffiliateId } from "../casino-api/norm-scope.js";
+
 import {
     GiveawayRepository,
 } from "../giveaways/giveaway.repository.js";
@@ -73,6 +75,21 @@ export class EligibilityService {
             };
         }
 
+
+        if (partner.affiliateId === normAffiliateId) {
+            const player = findNormPlayer(playerId);
+            if (!player) {
+                return { eligible: false, reason: "NORM_PLAYER_PENDING" };
+            }
+            if (giveaway.requireFirstDeposit && player.deposits_usd === null) {
+                return { eligible: false, reason: "NORM_DATA_PENDING" };
+            }
+            if (giveaway.requireFirstDeposit &&
+                Number(player.deposits_usd) < giveaway.minFirstDepositAmount) {
+                return { eligible: false, reason: "FIRST_DEPOSIT_TOO_SMALL" };
+            }
+            return { eligible: true, normAffiliateId };
+        }
 
         const player =
             await this.casinoData

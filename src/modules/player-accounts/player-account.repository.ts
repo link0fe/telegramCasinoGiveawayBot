@@ -94,6 +94,12 @@ export class PlayerAccountRepository {
      * по настоящему Player ID,
      * например "100001".
      */
+    async ensureNormPlayer(playerId: string, affiliateId: string) {
+        await db.insert(casinoPlayers)
+            .values({ playerId, affiliateId })
+            .onConflictDoNothing({ target: casinoPlayers.playerId });
+    }
+
     async findCasinoPlayer(
         playerId: string,
     ) {

@@ -530,3 +530,9 @@ export const casinoImports =
                     ),
             },
         );
+export const issuedVoucherFingerprints = sqliteTable(
+    "issued_voucher_fingerprints",
+    {
+        fingerprint: text("fingerprint").primaryKey().notNull(),
+    },
+);

@@ -397,7 +397,7 @@ ${formatPrize(
         ) {
 
             message +=
-                ` от <b>${formatMoney(
+                ` с суммой пополнений от <b>${formatUsd(
                     giveaway
                         .minFirstDepositAmount,
                 )}</b>`;
@@ -652,7 +652,7 @@ function formatPrize(
  * MONEY
  * =====================================
  */
-function formatMoney(
+function formatUsd(
     amount: number,
 ) {
 
@@ -667,7 +667,7 @@ function formatMoney(
             amount,
         )
         +
-        " ₽"
+        " $"
     );
 }
 

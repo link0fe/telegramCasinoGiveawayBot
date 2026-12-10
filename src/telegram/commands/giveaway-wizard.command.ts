@@ -151,7 +151,7 @@ export function registerGiveawayWizard(
 
 
                 await ctx.reply(
-                    `💵 Введите минимальный первый депозит в долларах (USD):
+                    `💵 Введите минимальную сумму пополнений по первому депозиту в долларах (USD):
 
 Например:
 20`,
@@ -604,7 +604,7 @@ export function registerGiveawayWizard(
                                 giveaway.prizeAmount,
                             )} 
 ${giveaway.requireFirstDeposit
-    ? `💵 Условие участия: первый депозит должен составлять не менее $${giveaway.minFirstDepositAmount}.`
+    ? `💵 Условие участия: сумма пополнений по первому депозиту должна составлять не менее $${giveaway.minFirstDepositAmount}.`
     : ""}
 
 💰 Общий призовой фонд: ${formatMoney(

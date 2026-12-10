@@ -5,6 +5,7 @@ import { registerAddPartnerCommand } from "../telegram/commands/add-partner.comm
 import { registerGiveawayWizard } from "../telegram/commands/giveaway-wizard.command.js";
 import { registerJoinGiveawayCommand } from "../telegram/commands/join-giveaway.command.js";
 import type { BotContext, BotSession } from "../telegram/session/bot-session.js";
+import { startNormSyncScheduler } from "./schedulers/norm-sync.scheduler.js";
 import { startGiveawayScheduler } from "./schedulers/giveaway.scheduler.js";
 import { registerCasinoDataCommand } from "../telegram/commands/casino-data.command.js";
 import { registerAdminPartnersCommand } from "../telegram/commands/admin-partners.command.js";
@@ -59,6 +60,7 @@ export function createBot() {
     });
 
     startGiveawayScheduler(bot);
+    startNormSyncScheduler();
 
     return bot;
 }
