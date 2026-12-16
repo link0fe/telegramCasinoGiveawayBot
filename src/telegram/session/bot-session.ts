@@ -63,6 +63,7 @@ export type ParticipationState = {
         "WAITING_PLAYER_ID";
 
     attempts: number;
+    pendingPlayer?: { id: string; retryAt: number };
 };
 
 

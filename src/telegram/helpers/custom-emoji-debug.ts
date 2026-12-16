@@ -26,7 +26,7 @@ export function registerCustomEmojiDebug(
             );
 
             await ctx.reply(
-                `${emoji("star")} <b>CASINO GIVEAWAY</b>
+                `${emoji("star")} <b>Главное меню</b>
 
 ${emoji("slots")} Розыгрыши
 
@@ -38,7 +38,7 @@ ${emoji("luckyCat")} Победители
 
 ${emoji("party")} Поздравляем!
 
-${emoji("strawberry")} Casino bonus
+${emoji("strawberry")} Бонус
 
 ${emoji("fire")} Горячий розыгрыш
 

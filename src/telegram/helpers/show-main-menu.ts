@@ -75,7 +75,7 @@ export async function showMainMenu(
 
 
     const text =
-        `${emoji("star")} <b>CASINO GIVEAWAY</b>
+        `${emoji("star")} <b>Розыгрыши</b>
 
 ${emoji("slots")} Главное меню
 `;

@@ -102,7 +102,7 @@ export function registerCasinoDataCommand(
                     );
 
             await ctx.reply(
-                "📊 Данные казино",
+                "📊 Данные",
                 {
                     reply_markup:
                         keyboard,
@@ -131,7 +131,7 @@ export function registerCasinoDataCommand(
             };
 
             await ctx.reply(
-                `📤 Загрузка данных казино
+                `📤 Загрузка данных
 
     Отправь мне CSV-файл из backoffice.
 
@@ -440,7 +440,7 @@ export function registerCasinoDataCommand(
 
 
                 await ctx.reply(
-                    `✅ Данные казино обновлены
+                    `✅ Данные обновлены
 
 📄 Файл: ${fileName}
 📊 Строк: ${result.totalRows}

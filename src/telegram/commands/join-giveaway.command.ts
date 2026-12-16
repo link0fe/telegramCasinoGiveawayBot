@@ -570,7 +570,17 @@ ${emoji("star")} Удачи!`,
 
 
             if (result.reason === "NORM_PLAYER_PENDING") {
-                await ctx.reply("Проверьте Player ID. Если он верный, попробуйте снова примерно через 2 минуты: данные казино могли ещё не обновиться.");
+                const pending = participation.pendingPlayer;
+                const now = Date.now();
+                if (pending?.id !== playerId) {
+                    participation.pendingPlayer = { id: playerId, retryAt: now + 120_000 };
+                    await ctx.reply("Проверьте Player ID. Если он верный, отправьте его снова через 2 минуты. Данные аккаунта могли ещё не обновиться.");
+                } else if (now < pending.retryAt) {
+                    const seconds = Math.ceil((pending.retryAt - now) / 1000);
+                    await ctx.reply(`Данные ещё не появились. Отправьте Player ID снова через ${seconds} сек.`);
+                } else {
+                    await ctx.reply("Пока не удалось подтвердить ваш аккаунт. Сверьте Player ID с номером в вашем профиле. Если нашли ошибку, отправьте правильный ID сюда. Если ID верный, обратитесь в службу поддержки.");
+                }
                 return;
             }
 
